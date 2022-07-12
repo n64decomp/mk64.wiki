@@ -6,6 +6,8 @@ All of these elements need to be loaded from the cartridge and placed into ram. 
 
 mk64 creates sixteen segments labelled 0x0 to 0xF.
 
+The goal here is to eventually describe what's in each segment and where to find it in the code-base.
+
 Seg | Desc
 --- | ---
 0 | General Purpose
