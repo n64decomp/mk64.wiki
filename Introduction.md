@@ -35,10 +35,16 @@ If you are familiar with oot or sm64 prepare to be very disappointed. Both games
 
 Actor setup:
 ```c
+// Loop through the actor list and run that particular actors behaviour.
 for actorListSize {
   actor = gActorList[i]
   switch(actor->type) {
-    case TYPE: actor_name(args, actor);
+    case ACTOR1: 
+      actor_name(args, actor); 
+      break;
+    case ACTOR2:
+      another_actor(args, actor);
+      break;
   }
 }
 
@@ -53,9 +59,11 @@ void actor_name(Camera, Mat4, actor) {
   }
 }
 ```
-Check actor_types.h for a full list of options. The actor struct is customizable so long as the size of the struct stays identical to the spec. Generally, the types in the struct may be modified so long as type and flags stay the same.
+Check actor_types.h for a full list of options. You can create a new actor struct for your actor and customize it or use a predefined one. All actor structs must retain the same size. Generally, the types in the struct may be modified so long as `type` and `flags` stay the same as those are used elsewhere.
 
-See `update_obj_railroad_crossing` for an example of how a timer may be used.   
+See `update_obj_railroad_crossing` for an example of how a timer may be setup and used.   
 
 Audio may be activated in the following method:
 `func_800C98B8(actor->pos, actor->velocity, s32_audio_flag);`
+
+For more complex uses such as distanceFrom and collision, you will need to analyze the other actors.
