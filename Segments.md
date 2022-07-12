@@ -1,1 +1,26 @@
-blank
+Segments can be very confusing especially for those with poor memory retention. As such, this page hopes to explain this in an easily refreshable manner.
+
+Data: Geometry, object models, animations, course paths, textures, audio, etc.
+
+All of these elements need to be loaded from the cartridge and placed into ram. The confusing part is how the game magically knows where to find this data on cartridge. In essence, it's very simple.
+
+mk64 creates sixteen segments labelled 0x0 to 0xF.
+
+Seg | Desc
+--- | ---
+0 | General Purpose
+1 | ?
+2 | ?
+3 | Common Textures
+4 | Course meshes for collision and graphics
+5 | Course Textures
+6 | Displaylists, actor placement locations, and path data.
+7 | Generated displaylists which reference course mesh data.
+8 | ?
+9 | Texture list and segment 06 display list jump table is loaded here 
+A | ?
+B | ?
+C | ?
+D | ?
+E | ?
+F | Temporary buffer for course mesh MIO0 and packed dlists / Course collisions table (44 byte entries)
