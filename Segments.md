@@ -13,7 +13,7 @@ Seg | Desc
 0 | General Purpose; contains the game code
 1 | ?
 2 | Unknown data
-3 | Common and Course Specific Textures loaded by func_8029E158
+3 | Common and Course Specific Textures loaded by func_8029E158. Sets data to segment F for extraction.
 4 | Course meshes for collision and graphics
 5 | Course Textures
 6 | Displaylists, actor placement locations, and path data.
