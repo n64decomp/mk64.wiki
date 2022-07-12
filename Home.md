@@ -1,3 +1,4 @@
 Welcome to the mk64 wiki!
 
-First off, read the [introduction](Introduction) to learn the overview of how the game runs.
+1) Learn about mk64's control flow and init in the [introduction](Introduction).
+2) Learn about mk64's [segments](Segments).
