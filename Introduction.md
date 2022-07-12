@@ -1,7 +1,7 @@
 
 # Threading
 The game begins by setting up its four threads; idle, video, audio, and the game loop.
-The idle thread allows the cpu to sleep. Without it, if at any time no execution of all threads were paused, the cpu would never be able to continue.
+The idle thread allows the cpu to sleep. Without it, if at any time execution of all threads were paused, the cpu would never be able to continue.
 
 As such, the idle thread runs the following code: `while(TRUE);` (it runs in a perpetual loop). N64 threads are ran based on priority running whichever thread holds the most of it. Threads can also pause and wait for events. Note that the N64 is not multi-threaded by modern standards as the other threads contain specific purposes.
 
