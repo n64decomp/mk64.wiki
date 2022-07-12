@@ -10,7 +10,7 @@ The goal here is to eventually describe what's in each segment and where to find
 
 Seg | Desc
 --- | ---
-0 | General Purpose; contains code
+0 | General Purpose; contains the game code
 1 | ?
 2 | ?
 3 | Common Textures
