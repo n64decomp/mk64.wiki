@@ -3,7 +3,7 @@
 The game begins by setting up its four threads; idle, video, audio, and the game loop.
 The idle thread allows the cpu to sleep. Without it, if at any time execution of all threads were paused, the cpu would never be able to continue. The idle thread is active if all the other threads are paused.
 
-As such, the idle thread initiates all the other threads and then runs the following loop: `while(TRUE);` (it runs in a perpetual loop of nothing; sleep). In mips assembly it looks like this:
+As such, the idle thread runs the following loop: `while(TRUE);` (it runs in a perpetual loop of nothing; sleep). In mips assembly it looks like this:
 ```
 .L800005B8:
 b     .L800005B8
@@ -31,6 +31,11 @@ game_state_controller:
      race_logic_loop -> spaghetti
      ending_sequence (trophy scene)
      credits
+video:
+  handles interaction between video/audio threads.
+  handles vblanking and some elements pertaining to framebuffer
+  most of all, handles which step of rendering a frame the cpu is in.
+  Checks when new to start new sp tasks
 ```
 If mk64 is in a menu state it will branch off to the menu code, running relevant bits of code based on more flags such as which particular menu the user is in. This will loop until the state changes to a different one such as race mode. If mk64 is in a race state, then race related code is ran and it spaghetti's off into a wide series of branches. This may include concepts such as `isLinedUp, isRacing, isRaceFinished, gotoNextCourse, isHuman, and isAI`.
 
