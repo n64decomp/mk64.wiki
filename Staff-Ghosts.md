@@ -1,5 +1,3 @@
-# Staff Ghosts
-
 staff_ghosts.c still needs documentation. As such, we only have a basic understanding of how this file works.
 
 Many of the Mario Kart games contain time trial times recorded by Nintendo staff members. Players can unlock the staff ghost to race against if they receive a fast enough time.
