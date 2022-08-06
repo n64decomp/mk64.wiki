@@ -43,7 +43,7 @@ arg4: 0-1 // Selects Block 1 or 2 (sections 1 and 2 or sections 3 and 4).
 arg3: 0-1 // Selects the first or second section in the chosen block. (1 or 2 || 3 or 4).
 ```
 
-# D_802F1F80
+## D_802F1F80
 
 This array contains kart and tyre colour palettes. Laid out as such:
 ```
