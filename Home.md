@@ -6,6 +6,7 @@ Learn about mk64's
 1) Control flow and init in the [introduction](Introduction).
 2) [Segments](Segments).
 3) [Kart Texture DMA](Kart-Dma).
+4) [Staff Ghosts](Staff-Ghosts).
 
 
 See [Decompilation Tidbits](Decompilation-Tidbits) for random decompilation notes.
