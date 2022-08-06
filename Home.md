@@ -4,7 +4,7 @@ Beginners may wish to familiarize themselves with some [basic concepts](Basic-Co
 
 Learn about mk64's
 1) Control flow and init in the [introduction](Introduction).
-2) [segments](Segments).
+2) [Segments](Segments).
 3) [Kart Texture DMA](Kart-Dma).
 
 
