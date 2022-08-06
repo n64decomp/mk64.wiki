@@ -5,7 +5,7 @@
 * `Hexadecimal` - A [numbering system](https://en.wikipedia.org/wiki/Hexadecimal) just like decimal (also called base-ten) or roman numerals. An easy method for programmers and computers to understand each other which groups/separates bytes of information in a readable format. Representing information as decimal results in an unreadable mess.
 * `s32/word/int` - A size of data represented as 32 bits or 4 bytes: `0x00000001`. It consists of eight digits.
 * `s16/half-word/short` - A size of data represented as 16 bits or 2 bytes: `0x0001`. It consists of four digits.
-* `s8/byte/char` - A size of data represented as 8 bits or 1 byte: `0x01`. It consists of four digits.
+* `s8/byte/char` - A size of data represented as 8 bits or 1 byte: `0x01`. It consists of two digits.
 
 ## Addresses
 Computers use addresses to jump through code. This works similar to finding a house using its address. Except, that reaching the house is nearly instantaneous and it only contains more instructions and jumps or some data such as a texture or a text string. Also, when finished with the house, you travel back to the previous destination which may have some left-over instructions or more jumps. You can imagine this quickly becoming a spaghetti monster jumping all over the place.
