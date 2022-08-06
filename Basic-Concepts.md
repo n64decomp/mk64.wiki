@@ -3,6 +3,9 @@
 #### Definitions
 * `Jump/Branch/Function` - Tells the cpu to execute instructions somewhere else and come back here when done.`
 * `Hexadecimal` - A [numbering system](https://en.wikipedia.org/wiki/Hexadecimal) just like decimal (also called base-ten) or roman numerals. An easy method for programmers and computers to understand each other which groups/separates bytes of information in a readable format. Representing information as decimal results in an unreadable mess.
+* `s32/word/int` - A size of data represented as 32 bits or 4 bytes: `0x00000001`. It consists of eight digits.
+* `s16/half-word/short` - A size of data represented as 16 bits or 2 bytes: `0x0001`. It consists of four digits.
+* `s8/byte/char` - A size of data represented as 8 bits or 1 byte: `0x01`. It consists of four digits.
 
 ## Addresses
 Computers use addresses to jump through code. This works similar to finding a house using its address. Except, that reaching the house is nearly instantaneous and it only contains more instructions and jumps or some data such as a texture or a text string. Also, when finished with the house, you travel back to the previous destination which may have some left-over instructions or more jumps. You can imagine this quickly becoming a spaghetti monster jumping all over the place.
@@ -48,4 +51,6 @@ You might expect to see this: `000300000005` or `0x0003 0x00000005` But actually
 ```
 0003000000000005 or 0x0003 0x0000 0x00000005
 ```
-Of course, if you program two s16's then the blank `0x0000` will be filled.
+Of course, if you program two s16's then the blank `0x0000` will be filled. The maximum size of an s8 is 0xFF or 255. Trying to write an s8 higher than its supposed may crash the program as it might try to write onto the next variable.  
+
+The googles may do a better job of explaining addresses and pointers too. However, this explanation is written with the N64 specifically in-mind.
