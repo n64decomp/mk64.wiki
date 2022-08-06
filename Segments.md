@@ -1,6 +1,7 @@
 Segments can be very confusing especially for those with poor memory retention. As such, this page hopes to explain this in an easily refreshable manner.
 
-Data: Geometry, object models, animations, course paths, textures, audio, etc.
+* `Data` - Geometry, object models, animations, course paths, textures, audio, etc.
+* `Displaylist`- A list of commands sent to the N64 graphics processor (rsp and rdp). Synonymous to a function or block of code.
 
 All of these elements need to be loaded from the cartridge and placed into ram. The confusing part is how the game magically knows where to find this data on cartridge. In essence, it's very simple.
 
@@ -10,7 +11,7 @@ The goal here is to eventually describe what's in each segment and where to find
 
 Seg | Desc
 --- | ---
-0 | General Purpose; contains the game code
+0 | General Purpose; contains the game code addressed as `0x80000000` ex `0x8029E158`
 1 | ?
 2 | Unknown data
 3 | Common and Course Specific Textures loaded by func_8029E158. Sets data to segment F for extraction.
