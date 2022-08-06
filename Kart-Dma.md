@@ -1,6 +1,7 @@
 The Kart DMA (Direct Memory Access) file loads the player's kart textures. These are the animated kart textures you see while playing the game. Each one needs to be loaded from the cartridge into memory, decompressed, and rendered every frame.
 
 ### Definitions
+* `Direct Memory Access` - An N64 OS function that grabs memory from cartridge and places it in ram.
 * `Palette` - A special file containing common pixels from one or more textures. A method to save data. Lets say the colour `rgb(253, 49, 193)` exists ten thousand times throughout a variety of textures. A palette allows this pixel to exist only once, stripping that pixel out of all the textures that its applicable to. This data can be displayed like a texture. Calling it a texture is a bit of a misnomer. It's really just a binary file represented by hexadecimal numbers.
 
 This functionality can be relatively confusing as its setup in a rather odd manner.
