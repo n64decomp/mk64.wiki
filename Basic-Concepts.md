@@ -51,7 +51,7 @@ You might expect to see this: `000300000005` or `0x0003 0x00000005` But actually
 ```
 0003000000000005 or 0x0003 0x0000 0x00000005
 ```
-Of course, if you program two s16's then the blank `0x0000` will be filled. The maximum size of an s8 is 0xFF or 255. Trying to write an s8 higher than its supposed may crash the program as it might try to write onto the next variable.  
+This is called alignment. The compiler *aligned* `b` to the next 'major' address. Of course, if you program two s16's then the blank `0x0000` will be used. The max size of an s8 is 0xFF (255). Trying to write a number higher than 255 to an s8 type may crash the program as it might try to write onto the next variable.  
 
 ### Code
 Code contains addresses too. Lets take a look at some example assembly:
@@ -76,10 +76,9 @@ Note that one machine-code command is the size of an int/s32/word. How do we loa
 ```
 /* 001008 80000408 25086910 */  addiu $t0, %lo(_mainSegmentEnd) # addiu $t0, $t0, 0x6910
 ```
-Now, we're going to add the *offset*: `t0: 0x800F0000` + `0x6910` = 0x800F6910.
+Now, we're going to *add* the *offset*: `t0: 0x800F0000` + `0x6910` = 0x800F6910.
 If you run the game and use a memory viewer at this location. You will quickly realize this region of data (it's actually .bss but lets not get into that), is the controller data. The data alters to reflect which controller buttons are pressed. So if I just wanted to read one of these values, the assembly will do two commands to put the address in the register. Then another command can read the address in that register to receive the value at that location. This value can be compared to see if the button is active. Ex. zero might mean not pressed, where as one might mean pressed.
 
-Now, earlier it was mentioned that code contains addresses. If I wanted to, I could do this: `Jump to: 0x80000410`. Which would make the CPU start running at code at that location. Or I could read the value that exists there: `0x2129FFF8`. Not sure what I might do with that number, but it does act like a normal number. In decimal it is: `556,400,632`. I could add and subtract to it (Which would likely crash the game if it tried to run that command after). Now, jumping to any code address in the middle of a function would almost certainly crash the game or result in strange behaviour. The purpose of this explanation is really to show that everything is just a bunch of numbers or values, represented by an address. Even code itself.
+Now, earlier it was mentioned that code contains addresses. If I wanted to, I could do this: `Jump to: 0x80000410`. Which would make the CPU start running code at that location. Or I could read the value that exists there: `0x2129FFF8`. Not sure what I might do with that number, but it does act like a normal number. In decimal it is: `556,400,632`. I could add and subtract to it (Which would likely crash the game if it tried to run that command after). Now, jumping to any code address in the middle of a function would almost certainly crash the game or result in strange behaviour. The purpose of this explanation is really to show that everything is just a bunch of numbers or values, represented by an address. Even code itself.
 
-
-The googles may do a better job of explaining addresses and pointers too. However, this explanation is written with the N64 specifically in-mind.
+For a more refined explanation of addresses and pointers its suggested to use the Googles. However, this explanation was written with the N64 in-mind.
