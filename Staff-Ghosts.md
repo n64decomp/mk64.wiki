@@ -26,4 +26,4 @@ StaffGhost d_luigi_raceway_staff_ghost[] = {
     // etc.
 };
 ```
-The code checks that the game mode is time trials and that a course that contains a course ghost was chosen. It supplies button presses to controller seven or eight but uses gPlayerTwo or gPlayerThree [needs verification].
+The code checks that the game mode is time trials and that a course that contains a course ghost was chosen. It supplies button presses to controller seven or eight but uses gPlayerTwo or gPlayerThree which are set to the ghost type (invisible/transparent) and CPU. [needs verification].
