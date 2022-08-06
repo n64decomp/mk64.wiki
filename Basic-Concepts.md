@@ -10,7 +10,7 @@ Computers use addresses to jump through code. This works similar to finding a ho
 
 A typical N64 address: `0x8029E158`
 
-In an n64 program, addresses begin at `0x80000000`. As you create code, data, and the like, the compiler will add onto this base number and assign variables to an address.
+In an N64 program, addresses begin at `0x80000000`. As you create code, data, and the like, the compiler will add onto this base number and assign variables to an address.
 ```
 s32 a_value = 2; // Note that a_value can be any name: fox, pig, siodfj, etc.
 s32 b_value = 7;
