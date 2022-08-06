@@ -1,5 +1,3 @@
-# Kart DMA
-
 The Kart DMA (Direct Memory Access) file loads the player's kart textures. These are the animated kart textures you see while playing the game. Each one needs to be loaded from the cartridge into memory, decompressed, and rendered every frame.
 
 ### Definitions
