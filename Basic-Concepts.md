@@ -53,4 +53,30 @@ You might expect to see this: `000300000005` or `0x0003 0x00000005` But actually
 ```
 Of course, if you program two s16's then the blank `0x0000` will be filled. The maximum size of an s8 is 0xFF or 255. Trying to write an s8 higher than its supposed may crash the program as it might try to write onto the next variable.  
 
+### Code
+Code contains addresses too. Lets take a look at some example assembly:
+```
+glabel entry_point
+/* 001000 80000400 3C08800F */  lui   $t0, %hi(_mainSegmentEnd) # $t0, 0x800f
+/* 001004 80000404 3C09000A */  lui   $t1, (0x000A0FC0 >> 16) # lui $t1, 0xa
+/* 001008 80000408 25086910 */  addiu $t0, %lo(_mainSegmentEnd) # addiu $t0, $t0, 0x6910
+/* 00100C 8000040C 35290FC0 */  ori   $t1, (0x000A0FC0 & 0xFFFF) # ori $t1, $t1, 0xfc0
+.L80000410:
+/* 001010 80000410 2129FFF8 */  addi  $t1, $t1, -8
+/* 001014 80000414 AD000000 */  sw    $zero, ($t0)
+/* 001018 80000418 AD000004 */  sw    $zero, 4($t0)
+```
+Format: `rom address (file on disc), ram address, machine-code, assembly, arguments/parameters`
+
+The `lui, addiu, ori, etc.` are just representations of the machine-code. For example: `0x3C08800F` is what the cpu is actually running. Lets break down this one command:
+`op-code, parameters`
+0x3C is the op-code (lui or load-upper-immediate) this command loads an address. The `08` tells the CPU to use the register `t0` and the `0x800F` is the first-half of the address to load. So in the register t0 (which is the size of an int: 0x00000000) in this register it will write `0x800F0000`.
+
+Note that one machine-code command is the size of an int/s32/word. How do we load an address (which is the size of an int). There isn't enough room when you include the op-code and register: `0x3C08800F6990`. That no worky. So we have to do this with two commands called a hi and a lo:
+```
+/* 001008 80000408 25086910 */  addiu $t0, %lo(_mainSegmentEnd) # addiu $t0, $t0, 0x6910
+```
+Now, we're going to add the *offset*: `t0: 0x800F0000` + `0x6910` = 0x800F6910.
+If you run the game and use a memory viewer at this location. You will quickly realize this region of data (it's actually .bss but lets not get into that), is the controller data. The data alters to reflect which controller buttons are pressed. So if I just wanted to read one of these values, the assembly will do two commands to put the address in the register. Then another command can read the address in that register to receive the value at that location. This value can be compared to see if the button is active. Ex. zero might mean not pressed, where as one might mean pressed.
+
 The googles may do a better job of explaining addresses and pointers too. However, this explanation is written with the N64 specifically in-mind.
