@@ -3,7 +3,7 @@ Welcome to the mk64 wiki!
 Beginners may wish to familiarize themselves with some [basic concepts](Basic-Concepts).
 
 Learn about mk64's
-1) Control flow and init in the [introduction](Introduction).
+1) Control flow, init, and actors in the [introduction](Introduction).
 2) [Segments](Segments).
 3) [Kart Texture DMA](Kart-Dma).
 4) [Staff Ghosts](Staff-Ghosts).
