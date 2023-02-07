@@ -1,5 +1,3 @@
-# Textures
-
 How resources are interacted with
 
 ## Common Textures
