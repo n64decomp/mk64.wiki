@@ -2,7 +2,7 @@ Segments can be very confusing especially for those with poor memory retention. 
 
 * `Data` - Geometry, object models, animations, course paths, textures, audio, etc.
 * `Displaylist`- A list of commands sent to the N64 graphics processor (rsp and rdp). Synonymous to a function or block of code.
-* `Virtual` - A segmented address. Consider it a fake memory location that does not actually exist (ex 0x06000210).
+* `Virtual` - A segmented address. Consider it a fake memory location that does not actually exist (ex `0x06000210`).
 * `Physical` - A real memory address. N64 memory always begins with `0x80` (ex. `0x80160010`).
 
 All of these elements need to be loaded from the cartridge and placed into ram. The confusing part is how the game magically knows where to find this data on cartridge. In essence, it's very simple.
