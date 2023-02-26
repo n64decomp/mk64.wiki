@@ -53,7 +53,7 @@ The segment variable contains: `0x06`
 The offset variable contains: `0x13F78`
 `gSegmentTable[segment]` contains: `0x002887A8` then has 0x13F78 added to it (`0x29C720`). VIRTUAL_TO_PHYSICAL adds the `0x80` to the address (`0x8029C720`) and returns a pointer to the data. The term virtual corresponds to a segmented address whereas physical refers to an actual memory address. Virtual is a fake representation. Remember that physical memory always begins with `0x80`.
 
-The goal here is to eventually describe what's in each segment and where to find it in the code-base.
+The below table is a work-in-progress.
 
 Seg | Desc
 --- | ---
