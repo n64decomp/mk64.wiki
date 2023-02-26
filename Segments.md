@@ -7,6 +7,31 @@ All of these elements need to be loaded from the cartridge and placed into ram. 
 
 mk64 creates sixteen segments labelled 0x0 to 0xF.
 
+During compile, the linker gathers all the pieces of the program and puts them together. While doing so, it generates symbols, each containing a rom address. The games memory code calculates the size of the data by subtracting the rom end address from the rom start address. This value gets aligned to the next sixteen bytes. One symbol always points to the next free memory location. This pointers current address is saved prior to adding the data[s size to it so that it points to the next free location (for next time the game loads data from the rom).
+
+Finally the meat and potatoes, `set_segment_base_addr` is passed a hard-coded segment value between 0-16 along with the location of memory free for writing. This address is saved to the segment table array after having its segment removed: `0x08`. Only saving the actual offset of the address allows some fancy tricks. The `get_segment_base_addr` adds the 0x08 back.
+
+Example:
+Inspecting the following rom address in a hex editor displays `MIO0` in the text panel. This compressed data contains course geography vertex data.
+```
+_mario_raceway_vertexSegmentRomStart = 0x88FA10
+_mario_raceway_vertexSegmentRomEnd = 0x89B510
+size   = end      - start
+0xBB00 = 0x89B510 - 0x88FA10
+align16(0xBB00)
+0xBB00 = (0xBB00 + 0xF) AND NOT F (NOT F is FFFFFFFFFFFFFFF0)
+
+Examples of align16 at work:
+align16(0xBB01) = 0xBB10, align16(0xBB0F) = 0xBB10, align16(0xBB10) = 0xBB10, align16(0xBB11) = 0xBB20
+
+Aligning ensures that the next chunk of data is placed on a 0x00 boundary and not an oddball number such as 0x03.
+
+Data is copied to ram and its segment base addr is set:
+gSegmentTable[segment] addr & 0x1FFFFFFF;
+gSegmentTable[0xF] 802887A8 & 0x1FFFFFFF; // Address saved as 002887A8
+```
+Now, if the game has a texture saved at a known offset, ex: 0x210. We can take the value in the segment table and add 0x210. If you add the segment number of 0x08, you now have the textures location in memory.
+
 The goal here is to eventually describe what's in each segment and where to find it in the code-base.
 
 Seg | Desc
