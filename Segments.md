@@ -28,7 +28,7 @@ Aligning ensures that the next chunk of data is placed on a 0x00 boundary and no
 
 Data is copied to ram and its segment base addr is set:
 gSegmentTable[segment] addr & 0x1FFFFFFF;
-gSegmentTable[0xF] 802887A8 & 0x1FFFFFFF; // Address saved as 002887A8
+gSegmentTable[0xF] 0x802887A8 & 0x1FFFFFFF; // Address saved as 002887A8
 ```
 Now, if the game has a texture saved at a known offset, ex: 0x210. We can take the value in the segment table and add 0x210. If you add the segment number of 0x08, you now have the textures location in memory.
 
