@@ -41,7 +41,7 @@ gSegmentTable[0x06] | 0x80000000
 ```
 Now to find the texture add `0x210` to `0x802887A8`. All of these steps are done on the fly using functions and macros.
 
-This concept references actors like so:
+To receive a pointer to some data implement these concepts like so:
 ```c
 s32 segment = SEGMENT_NUMBER2(D_06013F78);
 s32 offset = SEGMENT_OFFSET(D_06013F78);
