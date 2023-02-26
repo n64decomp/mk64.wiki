@@ -9,7 +9,7 @@ Data needs to be loaded from the cartridge and placed into ram. The confusing pa
 
 mk64 creates sixteen segments labelled 0x0 to 0xF.
 
-During compile, the linker gathers all the pieces of the program and puts them together. While doing so, it generates symbols, each containing a rom address. The games memory code calculates the size of the data by subtracting the rom end address from the rom start address. This value gets aligned to the next sixteen bytes. A global variable always points to the next free memory location. This pointers current address is saved prior to adding the data's size to it so that it points to the next free location (for next time the game loads data from the rom).
+During compile, the linker gathers all the pieces of the program and puts them together into the final rom. While doing so, it generates symbols, each containing a rom address. The games memory code calculates the size of the data by subtracting the rom end address from the rom start address. This value gets aligned to the next sixteen bytes. A global variable always points to the next free memory location. This pointers current address is saved prior to adding the data's size to it so that it points to the next free location (for next time the game loads data from the rom).
 
 Finally the meat and potatoes, `set_segment_base_addr` is passed a hard-coded segment value between 0-16 along with the location of memory free for writing. This address is saved to the segment table array after having its segment removed: `0x08`. Only saving the actual offset of the address allows some fancy tricks. The `get_segment_base_addr` adds the `0x08` back.
 
