@@ -47,7 +47,7 @@ struct ActorSpawnData *data = VIRTUAL_TO_PHYSICAL2(gSegmentTable[segment] + offs
 ```
 The segment variable contains: `0x06`
 The offset variable contains: `0x13F78`
-`gSegmentTable[segment]` contains: `0x802887A8` then has 0x13F78 added to it. VIRTUAL_TO_PHYSICAL removes the 0x08 from the address and returns a pointer to the data. The term virtual corresponds to a segmented address whereas physical refers to an actual memory address. Virtual is a fake representation.
+`gSegmentTable[segment]` contains: `0x802887A8` then has 0x13F78 added to it. VIRTUAL_TO_PHYSICAL adds the `0x80` to the address and returns a pointer to the data. The term virtual corresponds to a segmented address whereas physical refers to an actual memory address. Virtual is a fake representation. Remember that physical memory always begins with `0x80`.
 
 The goal here is to eventually describe what's in each segment and where to find it in the code-base.
 
