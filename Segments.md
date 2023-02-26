@@ -32,6 +32,23 @@ gSegmentTable[0xF] 0x802887A8 & 0x1FFFFFFF; // Address saved as 002887A8
 ```
 Now, if the game has a texture saved at a known offset, ex: 0x210. We can take the value in the segment table and add 0x210. If you add the segment number of 0x08, you now have the textures location in memory.
 
+Segmented addresses are necessary because the N64 only has four megabytes of memory. The console cannot load all twenty courses at the same time. This means the memory needs to be re-used. This is called an overlay. It's unknown as to where an overlay will end up in memory. As such, the addresses for the data cannot be hard-coded. There will be conflicts and crashes. The work around is using a segmented address. Instead of using an address such as `0x8017BA58`, `0x060000000` is used. Now all the data uses neatly placed offsets such as `0x210`. If the memory address is known for a segment then a texture can be had just by adding its offset to that address. For example lets call `get_segment_base_addr(0x06)`:
+```
+gSegmentTable[0x06] | 0x80000000
+0x802887A8 = 0x002887A8 | 0x80000000
+```
+Now to find the texture add `0x210` to `0x802887A8`. All of these steps are done on the fly using functions and macros.
+
+This concept references actors like so:
+```c
+s32 segment = SEGMENT_NUMBER2(D_06013F78);
+s32 offset = SEGMENT_OFFSET(D_06013F78);
+struct ActorSpawnData *data = VIRTUAL_TO_PHYSICAL2(gSegmentTable[segment] + offset);
+```
+The segment variable contains: `0x06`
+The offset variable contains: `0x13F78`
+`gSegmentTable[segment]` contains: `0x802887A8` then has 0x13F78 added to it. VIRTUAL_TO_PHYSICAL removes the 0x08 from the address and returns a pointer to the data.
+
 The goal here is to eventually describe what's in each segment and where to find it in the code-base.
 
 Seg | Desc
