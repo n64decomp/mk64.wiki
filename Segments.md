@@ -20,7 +20,7 @@ Seg | Desc
 6 | Course data overlay consisting of displaylists, textures, models, actor spawn locations, and path data.
 7 | Unpacked displaylists which reference course mesh data.
 8 | ?
-9 | Texture list and segment 06 display list jump table is loaded here 
+9 | Course offsets for texture lists and a jump table consisting of segment 06 display list.
 A | ?
 B | ?
 C | ?
