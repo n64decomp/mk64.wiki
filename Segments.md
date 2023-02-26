@@ -5,7 +5,7 @@ Segments can be very confusing especially for those with poor memory retention. 
 * `Virtual` - A segmented address. Consider it a fake memory location that does not actually exist (ex `0x06000210`).
 * `Physical` - A real memory address. N64 memory always begins with `0x80` (ex. `0x80160010`).
 
-Data needs to be loaded from the cartridge and placed into ram. The confusing part is how the game magically knows where to find this data on cartridge. In essence, it's very simple but it's not easy to comprehend.
+Data needs to be loaded from the cartridge and placed into ram. The confusing part is how the game magically knows where to find this data on cartridge and its location in memory. In essence, it's very simple but it's not easy to comprehend.
 
 mk64 creates sixteen segments labelled 0x0 to 0xF.
 
