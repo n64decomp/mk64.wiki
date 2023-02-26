@@ -1,3 +1,5 @@
+Information regarding mk64's segments are at the bottom of this page.
+
 Segments can be very confusing especially for those with poor memory retention. As such, this page hopes to explain this in an easily refreshable manner.
 
 * `Data` - Geometry, object models, animations, course paths, textures, audio, etc.
@@ -29,12 +31,12 @@ align16(0xBB01) = 0xBB10, align16(0xBB0F) = 0xBB10, align16(0xBB10) = 0xBB10, al
 Aligning ensures that the next chunk of data is placed on a 0x00 boundary and not an oddball number such as 0x03.
 
 Data is copied to ram and its segment base addr is set:
-gSegmentTable[segment] addr & 0x1FFFFFFF;
-gSegmentTable[0xF] 0x802887A8 & 0x1FFFFFFF; // Address saved as 002887A8
+gSegmentTable[segment] = addr & 0x1FFFFFFF;
+gSegmentTable[0xF] = 0x802887A8 & 0x1FFFFFFF; // Address saved as 002887A8
 ```
-Now, if the game has a texture saved at a known offset, ex: 0x210. We can take the value in the segment table and add 0x210. If you add the segment number of 0x08, you now have the textures location in memory.
+Now, if the game has a texture saved at a known offset, ex: 0x210. We can take the value in the segment table and add 0x210. If you add the physical memory value of `0x80`, you now have the textures location in memory (`0x802889B8`).
 
-Segmented addresses are necessary because the N64 only has four megabytes of memory. The console cannot load all twenty courses at the same time. This means the memory needs to be re-used. This is called an overlay. It's unknown as to where an overlay will end up in memory. As such, the addresses for the data cannot be hard-coded. There will be conflicts and crashes. The work around is using a segmented address. Instead of using an address such as `0x8017BA58`, `0x060000000` is used. Now all the data uses neatly placed offsets such as `0x210`. If the memory address is known for a segment then a texture can be had just by adding its offset to that address. For example lets call `get_segment_base_addr(0x06)`:
+Segmented addresses are necessary because the N64 only has four megabytes of memory. The console cannot load all twenty courses at the same time. This means the memory needs to be re-used. This is called an overlay. It's unknown as to where an overlay will end up in memory. As such, the addresses for the data cannot be hard-coded. There will be conflicts and crashes. The work around is using a segmented address. Instead of using an address such as `0x8017BA58`, `0x060000000` is used. Now all the data uses neatly placed offsets such as `0x210`. If a segments physical memory address is known then a texture can be referenced by adding its offset to that address. For example lets call `get_segment_base_addr(0x06)`:
 ```
 gSegmentTable[0x06] | 0x80000000
 0x802887A8 = 0x002887A8 | 0x80000000
