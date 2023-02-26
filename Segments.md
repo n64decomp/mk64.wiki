@@ -18,7 +18,7 @@ Seg | Desc
 4 | Course meshes for collision and graphics
 5 | Course Textures
 6 | Displaylists, actor placement locations, and path data.
-7 | Generated displaylists which reference course mesh data.
+7 | Unpacked displaylists which reference course mesh data.
 8 | ?
 9 | Texture list and segment 06 display list jump table is loaded here 
 A | ?
