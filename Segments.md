@@ -37,9 +37,10 @@ gSegmentTable[0xF] = 0x802887A8 & 0x1FFFFFFF; // Address saved as 002887A8
 ```
 Now, if the game has a texture saved at a known offset, ex: 0x210. We can take the value in the segment table and add 0x210. If you add the physical memory value of `0x80`, you now have the textures location in memory (`0x802889B8`).
 
-Segmented addresses are necessary because the N64 only has four megabytes of memory. The console cannot load all twenty courses at the same time. This means the memory needs to be re-used. This is called an overlay. It's unknown as to where an overlay will end up in memory. As such, the addresses for the data cannot be hard-coded. There will be conflicts and crashes. The work around is using a segmented address. Instead of using an address such as `0x8017BA58`, `0x060000000` is used. Now all the data uses neatly placed offsets such as `0x210`. If a segments physical memory address is known then a texture can be referenced by adding its offset to that address. For example lets call `get_segment_base_addr(0x06)`:
+Segmented addresses are necessary because the N64 only has four megabytes of memory. The console cannot load all twenty courses at the same time. This means the memory needs to be re-used. The location of memory is defined during runtime. As such, the addresses for the data cannot be hard-coded. There will be conflicts and crashes. The work around is using a segmented address. Instead of using an address such as `0x8017BA58`, `0x060000000` is used. Now all the data uses neatly placed offsets such as `0x210`. If a segments physical memory address is known then a texture can be referenced by adding its offset to that address. For example lets call `get_segment_base_addr(0x06)`:
 ```
 gSegmentTable[0x06] | 0x80000000
+base addr  = segment offset | adds 0x80
 0x802887A8 = 0x002887A8 | 0x80000000
 ```
 Now to find the texture add `0x210` to `0x802887A8`. All of these steps are done on the fly using functions and macros.
