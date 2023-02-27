@@ -65,7 +65,7 @@ Seg | Desc
 3 | Common and Course Specific Textures loaded by func_8029E158. Sets data to segment F for extraction.
 4 | Course meshes for collision and graphics
 5 | Course Textures
-6 | Course data overlay consisting of displaylists, textures, models, actor spawn locations, and path data.
+6 | Course data consisting of displaylists, textures, models, actor spawn locations, and path data.
 7 | Unpacked displaylists which reference course mesh data.
 8 | ?
 9 | Course offsets for texture lists and a jump table consisting of segment 06 display list.
