@@ -1,4 +1,4 @@
-Information regarding mk64's segments are at the bottom of this page.
+A table of mk64's segments are at the bottom of this page.
 
 Segments can be very confusing especially for those with poor memory retention. As such, this page hopes to explain this in an easily refreshable manner.
 
