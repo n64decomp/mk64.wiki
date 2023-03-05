@@ -72,6 +72,6 @@ Seg | Desc
 A | ?
 B | ?
 C | ?
-D | ?
+D | Common course data; textures, vertices, displaylists, etc.
 E | ?
 F | Temporary buffer for course mesh MIO0 and packed dlists / Course collisions table (44 byte entries)
