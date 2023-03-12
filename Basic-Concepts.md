@@ -39,7 +39,7 @@ Texture a_texture[] = {
   0x01, 0x0A, 0xAA, 0x34, 0x23, // Imagine five-hundred lines of this
 };
 ```
-The address of this could extend from `0x80000100` to `0x800000534`. However, you would not see `0x80000533`. The compiler generally aligns objects to 4, 8, or C. With the exception being when you're working with s16 and s8. If you have:
+The address of this could extend from `0x80000100` to `0x800000534`. However, you would not see `0x80000533`. The compiler generally aligns objects to 4, 8, 0xC, or 0x10 (Note that files are generally aligned to 0x10). With the exception being when you're working with s16 and s8. If you have:
 ```
 s16 a = 3;
 s32 b = 5;
