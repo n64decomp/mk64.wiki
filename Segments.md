@@ -63,7 +63,7 @@ Seg | Desc
 1 | gGfxPool
 2 | Variety of fonts, UI textures, animations, vertices, and displaylists
 3 | Common and Course Specific Textures loaded by func_8029E158. Sets data to segment F for extraction.
-4 | Course meshes for collision and graphics
+4 | Course geography vertex data.
 5 | Course Textures
 6 | Course data consisting of displaylists, textures, models, actor spawn locations, and path data.
 7 | Unpacked displaylists which reference course mesh data.
