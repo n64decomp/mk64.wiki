@@ -60,18 +60,18 @@ The below table is a work-in-progress.
 Seg | Desc
 --- | ---
 0 | General Purpose; contains the game code addressed as `0x80000000` ex `0x8029E158`
-1 | ?
-2 | Unknown data
+1 | gGfxPool
+2 | Variety of fonts, UI textures, animations, vertices, and displaylists
 3 | Common and Course Specific Textures loaded by func_8029E158. Sets data to segment F for extraction.
 4 | Course meshes for collision and graphics
 5 | Course Textures
 6 | Course data consisting of displaylists, textures, models, actor spawn locations, and path data.
 7 | Unpacked displaylists which reference course mesh data.
-8 | ?
+8 | Unused.
 9 | Course offsets for texture lists and a jump table consisting of segment 06 display list.
-A | ?
-B | ?
-C | ?
+A | Unused.
+B | Trophy and podium data used during the awards ceremony.
+C | Unused.
 D | Common course data; textures, vertices, displaylists, etc.
-E | ?
+E | Unused.
 F | Temporary buffer for course mesh MIO0 and packed dlists / Course collisions table (44 byte entries)
