@@ -10,3 +10,5 @@ Learn about mk64's
 
 
 See [Decompilation Tidbits](Decompilation-Tidbits) for random decompilation notes.
+
+* [Contributing](Contributing)
