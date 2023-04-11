@@ -1,14 +1,14 @@
 # Creating a Github PR
 
-Fork the project and navigate to it.
+Fork the project and navigate to it.  
 ![image](https://user-images.githubusercontent.com/7255464/231159023-0b328a33-87c7-474e-b24b-ce186027ab6b.png)
 
-Notice the default branch of `master`
+Notice the default branch of `master`  
 ![image](https://user-images.githubusercontent.com/7255464/231159181-24f957b5-9b1f-496d-811a-7c4a306c164b.png)
 
 Never modify the master branch, doing so will create conflicts with the base repo. Only use it to sync/update the fork to the latest version (commit).
 
-Instead, create a new branch to work off.
+Instead, create a new branch to work off.  
 ![image](https://user-images.githubusercontent.com/7255464/231161836-04075ecb-9854-44cf-b351-01a5502d7a42.png)
 
 Open a terminal and clone the fork
