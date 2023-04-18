@@ -1,9 +1,7 @@
-# Debug
-
 Set `#define DEBUG_MODE FALSE` to TRUE.
 Set `D_8018EDEF` to 2 to open the start screen debug menu (it allows choosing a specific course).
 
-Debug hotkeys:
+## Hotkeys
 
  * Press start to skip through menus
  * Toggle resource meters by holding R and tapping B. L must not be held.
