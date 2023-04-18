@@ -1,3 +1,5 @@
+A couple more gEnableDebugMode conditions are unknown.
+
 Set `#define DEBUG_MODE FALSE` to TRUE.  
 
 Set `D_8018EDEF` to 2 to open the start screen debug menu (it allows choosing a specific course).
@@ -23,5 +25,3 @@ Set `D_8018EDEF` to 2 to open the start screen debug menu (it allows choosing a 
      * D-pad LEFT  = PEACH
      * D-pad RIGHT = BOWSER
      * D-pad DOWN  = MARIO
-
-There are a couple more unknown gEnableDebugMode options.
