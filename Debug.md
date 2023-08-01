@@ -1,3 +1,5 @@
+# Debug mode
+
 A couple more gEnableDebugMode conditions are unknown.
 
 Set `#define DEBUG_MODE FALSE` to TRUE.  
@@ -25,3 +27,17 @@ Set `D_8018EDEF` to 2 to open the start screen debug menu (it allows choosing a 
      * D-pad LEFT  = PEACH
      * D-pad RIGHT = BOWSER
      * D-pad DOWN  = MARIO
+
+# Debug Folder (coming soon)
+
+The debug folder `src/debug` consists of debug code not present in the actual game.
+
+## How too
+
+To utilize debug code, some steps are needed.
+
+* Make sure you run `make clean` to recompile the game with the added changes.
+* In `include/debug.h` set the appropriate macro described in the next section to 1.
+* Edit the appropriate #if block in `src/debug/debug.inc.c` described in the next section
+* Set the makefile variable DEBUG to 1 `make DEBUG=1`, this will automatically set COMPARE to 0
+* Then compile the code.
