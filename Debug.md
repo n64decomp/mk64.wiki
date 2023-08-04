@@ -28,7 +28,7 @@ Set `D_8018EDEF` to 2 to open the start screen debug menu (it allows choosing a 
      * D-pad RIGHT = BOWSER
      * D-pad DOWN  = MARIO
 
-# Debug Folder (coming soon)
+# Debug Folder
 
 The debug folder `src/debug` consists of debug code not present in the actual game.
 
@@ -38,6 +38,36 @@ To utilize debug code, some steps are needed.
 
 * Make sure you run `make clean` to recompile the game with the added changes.
 * In `include/debug.h` set the appropriate macro described in the next section to 1.
-* Edit the appropriate #if block in `src/debug/debug.inc.c` described in the next section
+* Edit the appropriate variable in the #if block, in `src/debug/debug.inc.c` described in the next section
 * Set the makefile variable DEBUG to 1 `make DEBUG=1`, this will automatically set COMPARE to 0
 * Then compile the code.
+
+## Debug Code
+
+### Debug Variable Display List DVDL
+
+The DVDL is a display list that display variables at all times during run time except for load times.
+
+To enable it set the `DVDL` macro in `include/debug.h` to 1.
+
+In `src/debug/debug.inc.c` edit the following structure array `gMainVariableWatchList`.
+
+```c
+{
+	"Global Timer: ",
+	&gGlobalTimer,
+	sizeof(gGlobalTimer), 
+	DISPLAY_DECIMAL_NUMBER | DISPLAY_SIGNED_NUMBER,
+	0, 0
+},
+```
+
+The `"Global Timer: "` string is the name of the variable. It will be displayed behind the variable.
+
+The `&gGlobalTimer` pointer cast is a pointer to the variable. It updates on the screen every vblank.
+
+The `sizeof(gGlobalTimer)` decimal number is the size of the variable.
+
+The `DISPLAY_DECIMAL_NUMBER | DISPLAY_SIGNED_NUMBER` flags effect how the variable is displayed. The flags macros can be found in `include/debug.h`, moreover if a invalid flag or flag combination is given `NaN` will be displayed instead of the variable.
+
+The last two zeros should not be modified.
