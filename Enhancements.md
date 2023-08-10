@@ -6,8 +6,8 @@ Ported from sm64 located in debug/crash_screen_enhancement.c
 
 How to use:
 
-1) make clean (if fresh clone then skip this step)
-2) make -j DEBUG=1
+1) `make clean` (if fresh clone then skip this step)
+2) `make -j DEBUG=1`
 3) Add `#define CRASH_SCREEN_ENHANCEMENT` to the top of main.c or crash_screen.c
 4) Uncomment `//#define SKIP_DRAW_SQUARE` in crash_screen.c if using emulator (hopefully this will display crash info on pj64)
 
