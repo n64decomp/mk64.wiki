@@ -1,5 +1,7 @@
 Welcome to the mk64 wiki!
 
+Whereas this contains technical documentation, it also functions as a resource for those who do not necessarily understand programming but way wish to learn about the game.
+
 Beginners may wish to familiarize themselves with some [basic concepts](Basic-Concepts).
 
 Learn about mk64's
