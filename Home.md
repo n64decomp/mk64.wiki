@@ -1,6 +1,6 @@
 Welcome to the mk64 wiki!
 
-Whereas this contains technical documentation, it also functions as a resource for those who do not necessarily understand programming but way wish to learn about the game.
+Whereas this functions as a technical documentation, it also serves as a textual explanation of how the game works for those not fluent with C.
 
 Beginners may wish to familiarize themselves with some [basic concepts](Basic-Concepts).
 
