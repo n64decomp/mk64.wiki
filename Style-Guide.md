@@ -2,38 +2,35 @@
 
 A style guide makes PRs easier to review and boosts the quality of feedback. Also, it contributes a consistent naming scheme that keeps the code-base organized.
 
-n64 decomps use a primitive form of Hungarian Notation. See the sm64 style doc. This page extends that doc. It does not replace it.
-Try to avoid abbreviations except for those that are very common.
+n64decomp uses a primitive form of Hungarian Notation. See the sm64 style doc. This page extends that doc. It does not replace it.
 
-## Common Abbreviations
+## Abbreviations
+Avoid abbreviations except for very common ones. Long names are preferred.
+
+### Common Abbreviations
 * Texture palette --> tlut
 * Lookup table    --> LUT
 * Displaylist      --> dl
 
-### .text variables
 
-Global variables begin with g --> `gMyVariable`
-Static variables begin with s --> `sMyVariable`(static means the variable is only used in the one file that it was defined)
+## Code Variables
+Variables defined in .c files use gCamelCase.
+
+* Global variables begin with g --> `gMyVariable`
+* Static variables begin with s --> `sMyVariable` (static variables are limited to the file where it is defined)
 
 ## Segmented Data
 
-Segmented data uses snake_case.
+Segmented data uses snake_case and are generally defined in .inc.c files.
 
 ### Course Data
 
 Variables begin with `course_` then course_name, the name of the data, and then the data type.
 
-`course_mario_raceway_tree_texture`
-
-### Common Data
-
-`common_finishline_texture`
-
-Course data uses the following convention:
-`course_mario_raceway_tree_model`
-
-Every variable begins with `course_` then course_name, the name of the data, and then the data type.
+`course_royal_raceway_tree_texture`
 
 ### Common Course Data
+Begins with the `common_` prefix.
+
 `common_finishline_texture`
 
