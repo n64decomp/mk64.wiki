@@ -11,6 +11,7 @@ Avoid abbreviations except for very common ones. Long names are preferred.
 * Texture palette --> tlut
 * Lookup table    --> LUT
 * Displaylist      --> dl
+* Vertex/vertices --> vtx
 
 
 ## Code Variables
