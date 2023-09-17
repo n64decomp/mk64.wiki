@@ -25,12 +25,12 @@ Segmented data uses snake_case and are generally defined in .inc.c files.
 
 ### Course Data
 
-`course_course_name_dataname_datatype` then course_name, the name of the data, and then the data type.
+`course_course_name_datatype_dataname` then course_name, the name of the data, and then the data type.
 Example:
-`course_royal_raceway_tree_texture`
+`course_royal_raceway_texture_tree`
 
 ### Common Course Data
 Begins with the `common_` prefix.
 
-`common_finishline_texture`
+`common_texture_finishline`
 
