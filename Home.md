@@ -4,6 +4,8 @@ Whereas this functions as a technical documentation, it also serves as a textual
 
 Beginners may wish to familiarize themselves with some [basic concepts](Basic-Concepts).
 
+Please read the [style guide](style-guide) for variable names.
+
 Learn about mk64's
 1) Control flow, init, and actors in the [introduction](Introduction).
 2) [Segments](Segments).
