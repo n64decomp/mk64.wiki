@@ -34,3 +34,5 @@ Begins with the `common_` prefix.
 
 `common_texture_finishline`
 
+### Podium Ceremony Trophy and Podium
+`ceremony_model_gold_trophy`
