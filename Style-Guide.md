@@ -2,7 +2,7 @@
 
 A style guide makes PRs easier to review and boosts the quality of feedback. Also, it contributes a consistent naming scheme that keeps the code-base organized.
 
-n64decomp uses a primitive form of Hungarian Notation. See the sm64 style doc. This page extends that doc. It does not replace it.
+n64decomp uses a primitive form of the beloved Systems Hungarian Notation. See the sm64 style doc. This page extends that doc. It does not replace it.
 
 ## Abbreviations
 Avoid abbreviations except for very common ones. Long names are preferred.
