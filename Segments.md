@@ -63,10 +63,10 @@ Seg | Desc
 1 | gGfxPool
 2 | Variety of fonts, UI textures, animations, vertices, and displaylists
 3 | Common and Course Specific Textures loaded by func_8029E158. Sets data to segment F for extraction.
-4 | Course geography vertex data.
+4 | Vertex data for course geography.
 5 | Course Textures
 6 | Startup logo & Course data consisting of displaylists, textures, models, actor spawn locations, and path data.
-7 | Unpacked displaylists which reference course mesh data.
+7 | Course displaylists which renders triangles and textures into the course geography.
 8 | Unused.
 9 | Course offsets for texture lists and a jump table consisting of segment 06 display list.
 A | Unused.
@@ -74,4 +74,4 @@ B | Trophy and podium data used during the awards ceremony.
 C | Unused.
 D | Common course data; textures, vertices, displaylists, etc.
 E | Unused.
-F | Temporary buffer for course mesh MIO0 and packed dlists / Course collisions table (44 byte entries)
+F | Temporary mio0 buffer for compressed course vtx and packed dlists / Course collisions table (44 byte entries)
